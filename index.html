@@ -360,10 +360,10 @@ const items=[
  {id:"LA–003",title:"Braids, maps and a home anywhere",who:"Joy",place:"Tanzania",year:"2026",len:"8:47",topics:["Hometown","Family","Advice"],mono:"J",media:"assets/media/joy.mp3",
   quote:"Every woman around the world could know that they could be anyone they want to be, and they could achieve anything at any age.",
   sum:"Joy explains the history behind braiding: cornrows once served as maps for people escaping colonial oppression, and braids were used to carry rice and other seeds. She thinks every young African woman should keep the skill. Her late father taught her to eat whatever the people around her eat, which kept her from feeling homesick through years abroad. She talks about the Tanzanian habit of saying thank you and sorry, the pressure women face to follow a “biological timeline”, how home became wherever she feels at peace, and the need to protect the climate."},
- {id:"LA–004",title:"Enjoy the present",who:"Stella",place:"Nairobi, Kenya",year:"2026",len:"1:05",topics:["Advice"],img:"assets/images/stella.jpg",media:"assets/media/stella.mp4",video:true,
+ {id:"LA–004",title:"Enjoy the present",who:"Stella",place:"Nairobi, Kenya",year:"2026",len:"1:05",topics:["Advice"],mono:"S",poster:"assets/images/stella.jpg",media:"assets/media/stella.mp4",video:true,
   quote:"Always remember, you don’t have to be perfect to make a difference.",
   sum:"Stella wishes she had known earlier how important it is to enjoy the present instead of always worrying about what comes next. Another woman taught her that supporting other women takes nothing away from you and makes everyone stronger. She hopes women in the future will have more chances to grow, lead and make decisions without limits."},
- {id:"LA–005",title:"Eight bowls of rice for the ancestors",who:"Narrator from Korea",place:"South Korea",year:"2026",len:"3:01",topics:["Holidays","Family"],mono:"제",media:"assets/media/ancestral-rites.mp3",lang:"Recorded in Korean. The quote and summary are translated.",
+ {id:"LA–005",title:"Eight bowls of rice for the ancestors",who:"Narrator from Korea",place:"South Korea",year:"2026",len:"3:01",topics:["Holidays","Family"],mono:"N",media:"assets/media/ancestral-rites.mp3",lang:"Recorded in Korean. The quote and summary are translated.",
   quote:"We packed the rice into every bowl so tightly there wasn’t a single gap. That was how we showed our devotion.",
   sum:"She describes how families held ancestral rites (jesa) at Chuseok in the old days. Households honoured four generations of ancestors, so the table needed eight bowls of rice, or nine if a grandmother had passed away. Each bowl was pressed full and the table was filled to the top. Women prepared the food, while men cut the fruit and arranged the dishes on the table."}
 ];
@@ -392,7 +392,7 @@ function openItem(i){
   document.getElementById("dlg-quote").textContent="“"+i.quote+"”";
   document.getElementById("dlg-sum").textContent=i.sum;
   const m=document.getElementById("dlg-media");
-  m.innerHTML=i.video?`<video controls playsinline preload="metadata" poster="${i.img}" src="${i.media}"></video>`:`<audio controls preload="metadata" src="${i.media}"></audio>`;
+  m.innerHTML=i.video?`<video controls playsinline preload="metadata" poster="${i.poster}" src="${i.media}"></video>`:`<audio controls preload="metadata" src="${i.media}"></audio>`;
   const ln=document.getElementById("dlg-lang");ln.hidden=!i.lang;ln.textContent=i.lang||"";
   document.getElementById("dlg-meta").innerHTML=[["Narrator",i.who],["From",i.place],["Recorded",i.year],["Length",i.len],["Themes",i.topics.join(", ")]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   if(dlg.showModal)dlg.showModal();
